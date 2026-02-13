@@ -1,0 +1,43 @@
+version: '3.8'  
+
+services:
+  frontend-builder:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+    container_name: learnplatform-frontend-builder
+    volumes:
+      - frontend_build:/app/dist  
+  backend:
+    build:
+      context: ./Backend
+      dockerfile: Dockerfile.prod
+    container_name: learnplatform-backend-prod
+    ports:
+      - "8000:8000"
+    volumes:
+      
+      - frontend_build:/app/frontend_build/dist:ro
+    environment:
+      - DEBUG=False
+      - DJANGO_SETTINGS_MODULE=learnplatform.settings_prod
+      - ALLOWED_HOSTS=localhost,127.0.0.1
+      - SECRET_KEY=${SECRET_KEY:-your-super-secret-key-change-in-production}
+    depends_on:
+      frontend-builder:
+        condition: service_completed_successfully
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py collectstatic --noinput --clear &&
+             # Перемещаем файлы из dist в корень frontend_build
+             cp -r /app/frontend_build/dist/* /app/frontend_build/ 2>/dev/null || true &&
+             gunicorn --bind 0.0.0.0:8000 --workers 3 learnplatform.wsgi:application"
+    networks:
+      - learnplatform-network
+
+networks:
+  learnplatform-network:
+    driver: bridge
+
+volumes:
+  frontend_build:

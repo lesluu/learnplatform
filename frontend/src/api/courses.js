@@ -1,0 +1,46 @@
+import api from './axios'
+
+export const getCourses = () => api.get('/api/courses/')
+export const getAvailableCourses = () => api.get('/api/courses/available/')
+export const getMyCourses = () => api.get('/api/courses/my_courses/')
+export const getCourse = (id) => api.get(`/api/courses/${id}/`)
+export const createCourse = (data) => api.post('/api/courses/', data)
+export const updateCourse = (id, data) => api.patch(`/api/courses/${id}/`, data)
+export const deleteCourse = (id) => api.delete(`/api/courses/${id}/`)
+export const enrollCourse = (id) => api.post(`/api/courses/${id}/enroll/`)
+export const unenrollCourse = (id) => api.post(`/api/courses/${id}/unenroll/`)
+
+export const getLessons = (courseId) => api.get(`/api/courses/${courseId}/lessons/`)
+export const getLesson = (courseId, id) => api.get(`/api/courses/${courseId}/lessons/${id}/`)
+export const createLesson = (courseId, data) => api.post(`/api/courses/${courseId}/lessons/`, data)
+export const updateLesson = (courseId, id, data) => api.patch(`/api/courses/${courseId}/lessons/${id}/`, data)
+export const deleteLesson = (courseId, id) => api.delete(`/api/courses/${courseId}/lessons/${id}/`)
+export const completeLesson = (courseId, id) => api.post(`/api/courses/${courseId}/lessons/${id}/complete/`)
+
+export const getFlashcardSets = (courseId) => api.get(`/api/courses/${courseId}/flashcard-sets/`)
+export const getFlashcardSet = (courseId, id) => api.get(`/api/courses/${courseId}/flashcard-sets/${id}/`)
+export const createFlashcardSet = (courseId, data) => api.post(`/api/courses/${courseId}/flashcard-sets/`, data)
+export const updateFlashcardSet = (courseId, id, data) => api.patch(`/api/courses/${courseId}/flashcard-sets/${id}/`, data)
+export const deleteFlashcardSet = (courseId, id) => api.delete(`/api/courses/${courseId}/flashcard-sets/${id}/`)
+
+export const getFlashcards = (courseId, setId) => api.get(`/api/courses/${courseId}/flashcard-sets/${setId}/cards/`)
+export const createFlashcard = (courseId, setId, data) => api.post(`/api/courses/${courseId}/flashcard-sets/${setId}/cards/`, data)
+export const updateFlashcard = (courseId, setId, id, data) => api.patch(`/api/courses/${courseId}/flashcard-sets/${setId}/cards/${id}/`, data)
+export const deleteFlashcard = (courseId, setId, id) => api.delete(`/api/courses/${courseId}/flashcard-sets/${setId}/cards/${id}/`)
+export const markFlashcardLearned = (courseId, setId, id) => api.post(`/api/courses/${courseId}/flashcard-sets/${setId}/cards/${id}/mark_learned/`)
+
+export const getTests = (courseId) => api.get(`/api/courses/${courseId}/tests/`)
+export const getTest = (courseId, id) => api.get(`/api/courses/${courseId}/tests/${id}/`)
+export const createTest = (courseId, data) => api.post(`/api/courses/${courseId}/tests/`, data)
+export const updateTest = (courseId, id, data) => api.patch(`/api/courses/${courseId}/tests/${id}/`, data)
+export const deleteTest = (courseId, id) => api.delete(`/api/courses/${courseId}/tests/${id}/`)
+export const submitTest = (courseId, id, answers) => api.post(`/api/courses/${courseId}/tests/${id}/submit/`, { answers })
+export const getTestAttempts = (courseId, id) => api.get(`/api/courses/${courseId}/tests/${id}/my_attempts/`)
+
+export const getQuestions = (courseId, testId) => api.get(`/api/courses/${courseId}/tests/${testId}/questions/`)
+export const createQuestion = (courseId, testId, data) => api.post(`/api/courses/${courseId}/tests/${testId}/questions/`, data)
+export const updateQuestion = (courseId, testId, id, data) => api.patch(`/api/courses/${courseId}/tests/${testId}/questions/${id}/`, data)
+export const deleteQuestion = (courseId, testId, id) => api.delete(`/api/courses/${courseId}/tests/${testId}/questions/${id}/`)
+
+export const getStudentDashboard = () => api.get('/api/dashboard/student/')
+export const getTeacherDashboard = () => api.get('/api/dashboard/teacher/')
